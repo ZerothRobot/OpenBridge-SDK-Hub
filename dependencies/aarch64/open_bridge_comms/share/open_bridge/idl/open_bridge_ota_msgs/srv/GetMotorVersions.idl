@@ -1,0 +1,15 @@
+#include "open_bridge_ota_msgs/msg/MotorOtaTypes.idl"
+
+module open_bridge_ota_msgs {
+  module srv {
+    struct GetMotorVersions_Request {
+      uint8 reserved;
+    };
+    struct GetMotorVersions_Response {
+      boolean success;
+      string message;
+      // Active motor addresses in layout order. A zero firmware_date means unknown.
+      sequence<msg::MotorVersionInfo, 24> motors;
+    };
+  };
+};

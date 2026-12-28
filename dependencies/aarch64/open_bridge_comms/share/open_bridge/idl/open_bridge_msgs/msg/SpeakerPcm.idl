@@ -1,0 +1,12 @@
+#include "unique_identifier_msgs/msg/UUID.idl"
+
+module open_bridge_msgs {
+  module msg {
+    struct SpeakerPcm {
+      unique_identifier_msgs::msg::UUID playback_id;
+      uint32 sequence_number;
+      boolean end_of_stream;
+      sequence<uint8, 16384> data;
+    };
+  };
+};

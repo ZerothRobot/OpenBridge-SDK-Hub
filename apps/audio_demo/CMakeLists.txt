@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.16)
+
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  project(open_bridge_audio_demo VERSION 0.11.0 LANGUAGES CXX)
+  find_package(open_bridge_sdk 0.11.0 CONFIG REQUIRED COMPONENTS audio)
+endif()
+
+add_executable(audio_demo src/main.cpp src/wav_recording.cpp)
+target_include_directories(audio_demo PRIVATE include)
+add_executable(audio_mix_demo src/mix.cpp)
+foreach(app audio_demo audio_mix_demo)
+  target_link_libraries(${app} PRIVATE open_bridge::sdk_audio)
+  target_compile_options(${app} PRIVATE -Wall -Wextra -Wpedantic)
+  if(COMMAND open_bridge_runtime)
+    open_bridge_runtime(${app})
+  endif()
+endforeach()

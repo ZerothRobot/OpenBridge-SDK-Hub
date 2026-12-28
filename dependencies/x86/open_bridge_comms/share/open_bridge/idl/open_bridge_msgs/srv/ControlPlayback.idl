@@ -1,0 +1,15 @@
+#include "unique_identifier_msgs/msg/UUID.idl"
+
+module open_bridge_msgs {
+  module srv {
+    struct ControlPlayback_Request {
+      unique_identifier_msgs::msg::UUID playback_id;
+      uint8 operation; // 1 PAUSE, 2 RESUME, 3 STOP
+    };
+
+    struct ControlPlayback_Response {
+      uint32 status;
+      string message;
+    };
+  };
+};

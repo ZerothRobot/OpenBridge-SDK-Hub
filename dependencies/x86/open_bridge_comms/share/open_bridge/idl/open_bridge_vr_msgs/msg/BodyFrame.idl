@@ -1,0 +1,42 @@
+#include "std_msgs/msg/Header.idl"
+#include "geometry_msgs/msg/Pose.idl"
+
+module open_bridge_vr_msgs {
+  module msg {
+    struct BodyFrame {
+      std_msgs::msg::Header header;
+      uint64 session_id;
+      uint64 sequence_id;
+      uint64 capture_time_ns;
+      uint64 receive_mono_ns;
+      boolean tracking;
+      uint32 position_valid_mask;
+      uint32 orientation_valid_mask;
+
+      geometry_msgs::msg::Pose pelvis;
+      geometry_msgs::msg::Pose left_hip;
+      geometry_msgs::msg::Pose right_hip;
+      geometry_msgs::msg::Pose spine_1;
+      geometry_msgs::msg::Pose left_knee;
+      geometry_msgs::msg::Pose right_knee;
+      geometry_msgs::msg::Pose spine_2;
+      geometry_msgs::msg::Pose left_ankle;
+      geometry_msgs::msg::Pose right_ankle;
+      geometry_msgs::msg::Pose spine_3;
+      geometry_msgs::msg::Pose left_foot;
+      geometry_msgs::msg::Pose right_foot;
+      geometry_msgs::msg::Pose neck;
+      geometry_msgs::msg::Pose left_collar;
+      geometry_msgs::msg::Pose right_collar;
+      geometry_msgs::msg::Pose head;
+      geometry_msgs::msg::Pose left_shoulder;
+      geometry_msgs::msg::Pose right_shoulder;
+      geometry_msgs::msg::Pose left_elbow;
+      geometry_msgs::msg::Pose right_elbow;
+      geometry_msgs::msg::Pose left_wrist;
+      geometry_msgs::msg::Pose right_wrist;
+      geometry_msgs::msg::Pose left_hand;
+      geometry_msgs::msg::Pose right_hand;
+    };
+  };
+};

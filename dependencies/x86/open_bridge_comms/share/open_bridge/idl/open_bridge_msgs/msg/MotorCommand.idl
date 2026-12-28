@@ -1,0 +1,23 @@
+#include "open_bridge_msgs/msg/SensorData.idl"
+module open_bridge_msgs {
+  module msg {
+    // Complete motor-space command. No joint-space conversion in the driver.
+    struct MotorCommand {
+      DataHeader header;
+      uint64 target_boot_id;
+      uint64 activation_id;
+      uint64 session;
+      uint64 target_sequence;
+      int64 valid_until_ns; // Unix system deadline; lifetime = valid_until_ns - header.stamp_ns
+      uint32 clock_policy; // 0=synchronized system publication time, 1=receiver arrival + lifetime
+      uint32 has_target;
+      uint32 motor_count;
+      uint32 mode;
+      double position[24];
+      double velocity[24];
+      double effort[24];
+      double kp[24];
+      double kd[24];
+    };
+  };
+};

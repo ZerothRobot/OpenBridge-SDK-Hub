@@ -1,0 +1,20 @@
+#include "open_bridge_ota_msgs/msg/MotorOtaTypes.idl"
+
+module open_bridge_ota_msgs {
+  module msg {
+    struct FirmwareFeedback {
+      string stage;
+      uint32 progress;
+      string message;
+      sequence<MotorOtaItemResult, 24> motor_items;
+    };
+    struct FirmwareResult {
+      boolean success;
+      boolean reboot_required;
+      boolean stream_resumed;
+      boolean version_verified;
+      string message;
+      sequence<MotorOtaItemResult, 24> motor_items;
+    };
+  };
+};

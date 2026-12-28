@@ -1,0 +1,12 @@
+module open_bridge_ota_msgs {
+  module srv {
+    struct RebootMcuPower_Request {
+      uint8 operation;
+      string job_id;
+    };
+    struct RebootMcuPower_Response {
+      boolean success;
+      string message;
+    };
+  };
+};

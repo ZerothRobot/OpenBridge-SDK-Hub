@@ -1,0 +1,31 @@
+#include "open_bridge_ota_msgs/msg/McuInfo.idl"
+#include "open_bridge_ota_msgs/msg/MotorOtaTypes.idl"
+
+module open_bridge_ota_msgs {
+  module msg {
+    struct PackageVersion {
+      string name;
+      string version;
+      string architecture;
+      boolean installed;
+      string component_name;
+      string commit;
+      string build_time;
+      string path;
+      string description;
+      string protocol;
+    };
+    struct SystemVersionInventory {
+      string host_role;
+      string os_version;
+      string build_id;
+      sequence<PackageVersion> packages;
+      sequence<string> issues;
+      boolean mcu_available;
+      McuInfo mcu;
+      sequence<MotorVersionInfo, 24> motors;
+      boolean imu_version_supported;
+      string imu_version;
+    };
+  };
+};

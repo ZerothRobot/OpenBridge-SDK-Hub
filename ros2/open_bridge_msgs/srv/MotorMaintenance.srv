@@ -1,0 +1,15 @@
+uint32 operation
+uint64 maintenance_id
+uint32 motor_index
+uint32 channel
+uint32 motor_id
+uint32 address
+uint32 value_raw
+uint32 expected_raw
+---
+uint32 status
+string message
+uint64 maintenance_id
+uint32 value_raw
+uint32 serial_number
+uint32 firmware_date

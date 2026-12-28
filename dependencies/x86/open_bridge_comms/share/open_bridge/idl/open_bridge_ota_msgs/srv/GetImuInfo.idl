@@ -1,0 +1,13 @@
+module open_bridge_ota_msgs {
+  module srv {
+    struct GetImuInfo_Request {
+      uint8 reserved;
+    };
+    struct GetImuInfo_Response {
+      boolean success;
+      string message;
+      boolean available;
+      string version;
+    };
+  };
+};

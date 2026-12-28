@@ -1,0 +1,7 @@
+module audio_common_msgs {
+  module msg {
+    struct AudioData {
+      sequence<uint8> data;
+    };
+  };
+};

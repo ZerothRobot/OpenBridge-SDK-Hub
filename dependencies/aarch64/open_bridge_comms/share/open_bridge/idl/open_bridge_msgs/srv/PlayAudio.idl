@@ -1,0 +1,19 @@
+#include "audio_common_msgs/msg/AudioInfo.idl"
+#include "unique_identifier_msgs/msg/UUID.idl"
+
+module open_bridge_msgs {
+  module srv {
+    struct PlayAudio_Request {
+      uint8 source; // 1 FILE, 2 URL, 3 PCM_CLIP, 4 PCM_STREAM
+      uint8 playback_mode; // 0 NORMAL, 1 MIX, 2 DUCK
+      string uri;
+      audio_common_msgs::msg::AudioInfo pcm_format;
+    };
+
+    struct PlayAudio_Response {
+      uint32 status;
+      string message;
+      unique_identifier_msgs::msg::UUID playback_id;
+    };
+  };
+};

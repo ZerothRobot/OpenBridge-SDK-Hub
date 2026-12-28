@@ -1,0 +1,22 @@
+module open_bridge_msgs {
+  module srv {
+    struct MotorMaintenance_Request {
+      uint32 operation;
+      uint64 maintenance_id;
+      uint32 motor_index; // Automatic operations address the configured slot.
+      uint32 channel;
+      uint32 motor_id;
+      uint32 address;
+      uint32 value_raw;
+      uint32 expected_raw;
+    };
+    struct MotorMaintenance_Response {
+      uint32 status;
+      string message;
+      uint64 maintenance_id;
+      uint32 value_raw;
+      uint32 serial_number;
+      uint32 firmware_date;
+    };
+  };
+};

@@ -1,0 +1,12 @@
+module open_bridge_msgs {
+  module srv {
+    struct SetSpeakerVolume_Request {
+      uint8 volume_percent;
+    };
+
+    struct SetSpeakerVolume_Response {
+      boolean success;
+      string message;
+    };
+  };
+};

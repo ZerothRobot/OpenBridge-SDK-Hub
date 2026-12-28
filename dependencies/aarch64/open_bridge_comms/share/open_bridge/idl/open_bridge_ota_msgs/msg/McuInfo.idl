@@ -1,0 +1,29 @@
+module open_bridge_ota_msgs {
+  module msg {
+    struct FirmwareVersion {
+      uint32 major;
+      uint32 minor;
+      uint32 patch;
+      uint32 tweak;
+    };
+    struct McuSlot {
+      uint32 header_state;
+      FirmwareVersion version;
+    };
+    struct McuInfo {
+      string device_id;
+      uint64 observation_id;
+      FirmwareVersion running_version;
+      McuSlot slot0;
+      McuSlot slot1;
+      uint32 state;
+      uint32 swap_state;
+      uint32 board_revision;
+      uint32 token;
+      uint32 last_op;
+      uint32 last_seq;
+      uint32 can_open_mask;
+      boolean confirmed;
+    };
+  };
+};

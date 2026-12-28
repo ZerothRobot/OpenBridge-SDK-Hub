@@ -1,0 +1,92 @@
+{
+  "version": "0.11.0",
+  "architectures": [
+    "x86",
+    "aarch64"
+  ],
+  "layout": {
+    "common": [
+      "eigen",
+      "tinyxml2",
+      "toml"
+    ],
+    "arch": [
+      "vexis",
+      "open_bridge_comms",
+      "onnxruntime"
+    ]
+  },
+  "onnxruntime": "1.28.0",
+  "open_bridge_comms": {
+    "version": "0.11.0",
+    "soname": "0.11",
+    "protocol": 10,
+    "git_commit": "96f48b9bb8fd5152ba9d568ffa7372f0362cd575",
+    "source_sha256": "1751c8b1072ea986565c02e0c8559dd09a81769cf3554108676e9d3d3671682a",
+    "uncommitted_changes": false,
+    "source_sha256_method": "sorted relative path + NUL + contents + NUL; CMakeLists.txt, packaging/cpack.cmake, config/bag.standard.toml, config/bag.development.toml, include/, src/, idl/, cmake/",
+    "library": "libvexis_open_bridge_comms.so.0.11",
+    "excluded_gateway_headers": [
+      "open_bridge_comms/vr_node.hpp",
+      "open_bridge_comms/vr_zenoh.hpp"
+    ]
+  },
+  "compiler": "Ubuntu gcc/g++-aarch64-linux-gnu (not bundled)",
+  "contents": [
+    "vexis",
+    "open_bridge_comms",
+    "onnxruntime",
+    "eigen",
+    "tinyxml2",
+    "toml"
+  ],
+  "snapshot_date": "2026-12-28",
+  "vexis": {
+    "version": "0.11.0",
+    "profile": "sdk-public",
+    "dependency_directory": "dependencies",
+    "licenses": "vexis/share/vexis/licenses",
+    "git_commit": "d03be09a0337e05c37b6e00a12206fab89e01d08",
+    "source_sha256": "2b9c90ab260fb205a027a919cc988925901f95157710e0ca3471ab3200492af5",
+    "package_sha256": {
+      "x86": "38d17b4d9cb9ac4c8e162b37f256dc60b616f8ba30f8457b1b4f2457a4e7beab",
+      "aarch64": "049ba6da9d45a49e650d4b0f81303429c1bcd6ee770e32a9ad15fb9fd61aa389"
+    },
+    "components": [
+      "Core",
+      "Comms",
+      "Messages",
+      "SHM",
+      "DDS",
+      "Utils"
+    ],
+    "excluded_internal_components": [
+      "Database",
+      "Log",
+      "Tools"
+    ],
+    "source_sha256_method": "sorted relative path + NUL + contents + NUL; CMakeLists.txt, install.cmake, cpack.cmake, change_log.md, include/, src/, lib/cmake/, scripts/",
+    "uncommitted_changes": false,
+    "source_patches": false,
+    "fastdds": {
+      "version": "3.6.3",
+      "vexis_build_commit": "d2a58b5fe00deef7d21c7769ed0c9c15f10f5ddb"
+    },
+    "packaging": "Public components from the Vexis development packages. The bundle includes headers, shared libraries, Fast DDS headers and libraries, and licenses. ELF libraries use relative runtime paths."
+  },
+  "build_id": "20261228-open-bridge-sdk-0110",
+  "tinyxml2": {
+    "version": "9.0.0",
+    "location": "common/tinyxml2",
+    "source": "TinyXML2 9.0.0",
+    "license": "zlib"
+  },
+  "eigen": {
+    "version": "3.4.90",
+    "location": "common/eigen",
+    "source": "Vexis dependencies/eigen/include",
+    "header_sha256": "ca2d7d6085e85fc00bd7ac8aa8136f519855d437d0c7dc557eeaddad30d20203",
+    "header_sha256_method": "sorted relative path + NUL + contents + NUL",
+    "headers_modified": false
+  }
+}

@@ -1,0 +1,5 @@
+unique_identifier_msgs/UUID playback_id
+uint8 operation
+---
+uint32 status
+string message

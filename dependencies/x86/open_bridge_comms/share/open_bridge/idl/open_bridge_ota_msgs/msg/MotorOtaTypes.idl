@@ -1,0 +1,19 @@
+module open_bridge_ota_msgs {
+  module msg {
+    struct MotorAddress {
+      uint8 channel;
+      uint8 motor_id;
+    };
+    struct MotorVersionInfo {
+      uint8 channel;
+      uint8 motor_id;
+      uint32 firmware_date;
+    };
+    struct MotorOtaItemResult {
+      uint8 channel;
+      uint8 motor_id;
+      boolean success;
+      string message;
+    };
+  };
+};

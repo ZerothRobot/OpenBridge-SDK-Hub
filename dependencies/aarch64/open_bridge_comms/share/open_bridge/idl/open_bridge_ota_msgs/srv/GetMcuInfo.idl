@@ -1,0 +1,14 @@
+#include "open_bridge_ota_msgs/msg/McuInfo.idl"
+
+module open_bridge_ota_msgs {
+  module srv {
+    struct GetMcuInfo_Request {
+      uint8 reserved;
+    };
+    struct GetMcuInfo_Response {
+      boolean success;
+      string message;
+      msg::McuInfo info;
+    };
+  };
+};

@@ -1,0 +1,20 @@
+#include "open_bridge_ota_msgs/msg/MotorOtaTypes.idl"
+
+module open_bridge_ota_msgs {
+  module msg {
+    struct OtaSystemState {
+      string job_id;
+      string bundle_id;
+      string host_role;
+      string phase;
+      string current_step;
+      uint32 overall_progress;
+      uint32 step_progress;
+      string error_code;
+      string message;
+      sequence<MotorOtaItemResult, 24> motor_items;
+      sequence<string> completed_steps;
+      sequence<string> pending_steps;
+    };
+  };
+};

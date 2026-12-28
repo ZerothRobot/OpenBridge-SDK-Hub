@@ -1,0 +1,10 @@
+#include "std_msgs/msg/Header.idl"
+
+module open_bridge_msgs {
+  module msg {
+    struct AudioVadEvent {
+      std_msgs::msg::Header header; // VAD transition time on the robot's Unix clock.
+      uint8 state;
+    };
+  };
+};

@@ -1,0 +1,13 @@
+uint8 reserved
+---
+bool success
+string message
+uint64 boot_id
+string[<=24] joint_names
+int8[<=24] signs
+float64[<=24] torque_limits
+float64[<=24] max_kp
+float64[<=24] max_kd
+float64[<=24] lower_positions
+float64[<=24] upper_positions
+float64 velocity_limit

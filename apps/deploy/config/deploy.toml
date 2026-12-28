@@ -1,0 +1,96 @@
+# The DEB creates /root/open_bridge/deploy/config/deploy.toml only if it is missing.
+# Existing robot configuration is preserved during installation and upgrades.
+# The SDK fetches the active robot topology and hardware limits from mcu_driver.
+
+[robot]
+# Relative to this TOML. Standalone limb FK needs only a matching URDF.
+urdf = "../description/mini3.urdf"
+# Check reset paths using the collision shapes in the URDF. SDK default is false.
+self_collision_check = true
+
+[dds]
+# Public data and device services. Use ["lo"] for a host-only test.
+# On a remote development PC, set your host NIC here or override with --interface.
+interfaces = ["eth0"]
+
+[control]
+# Joint target mapping / parallel-ankle solve and motor-command publication.
+hz = 500
+stand_duration_seconds = 3.0
+stand_tolerance_rad = 0.12
+
+[stand.position]
+# Joint names from mcu_driver. Values are in radians.
+# Only active joints apply. Active joints omitted here use zero.
+left_hip_pitch_joint = -0.4
+left_hip_roll_joint = 0.0
+left_hip_yaw_joint = 0.0
+left_knee_pitch_joint = 0.8
+left_ankle_pitch_joint = -0.4
+left_ankle_roll_joint = 0.0
+right_hip_pitch_joint = -0.4
+right_hip_roll_joint = 0.0
+right_hip_yaw_joint = 0.0
+right_knee_pitch_joint = 0.8
+right_ankle_pitch_joint = -0.4
+right_ankle_roll_joint = 0.0
+left_shoulder_pitch_joint = 0.0
+left_shoulder_roll_joint = 0.25
+left_shoulder_yaw_joint = 0.0
+left_elbow_pitch_joint = 1.0
+waist_yaw_joint = 0.0
+right_shoulder_pitch_joint = 0.0
+right_shoulder_roll_joint = -0.25
+right_shoulder_yaw_joint = 0.0
+right_elbow_pitch_joint = 1.0
+
+[gains]
+# Optional per-joint default PD gains overriding SDK built-in Mini3 defaults.
+# Used by reset_joints(), move_to(), Hold, and targets without explicit kp/kd; validated against driver max_kp/max_kd.
+left_hip_pitch_joint      = { kp = 60.0, kd = 4.5 }
+left_hip_roll_joint       = { kp = 45.0, kd = 4.0 }
+left_hip_yaw_joint        = { kp = 45.0, kd = 4.0 }
+left_knee_pitch_joint     = { kp = 60.0, kd = 4.5 }
+left_ankle_pitch_joint    = { kp = 50.0, kd = 1.2 }
+left_ankle_roll_joint     = { kp = 45.0, kd = 1.2 }
+right_hip_pitch_joint     = { kp = 60.0, kd = 4.5 }
+right_hip_roll_joint      = { kp = 45.0, kd = 4.0 }
+right_hip_yaw_joint       = { kp = 45.0, kd = 4.0 }
+right_knee_pitch_joint    = { kp = 60.0, kd = 4.5 }
+right_ankle_pitch_joint   = { kp = 50.0, kd = 1.2 }
+right_ankle_roll_joint    = { kp = 45.0, kd = 1.2 }
+left_shoulder_pitch_joint = { kp = 30.0, kd = 2.0 }
+left_shoulder_roll_joint  = { kp = 30.0, kd = 2.0 }
+left_shoulder_yaw_joint   = { kp = 30.0, kd = 2.0 }
+left_elbow_pitch_joint    = { kp = 30.0, kd = 2.0 }
+waist_yaw_joint           = { kp = 45.0, kd = 4.0 }
+right_shoulder_pitch_joint = { kp = 30.0, kd = 2.0 }
+right_shoulder_roll_joint  = { kp = 30.0, kd = 2.0 }
+right_shoulder_yaw_joint   = { kp = 30.0, kd = 2.0 }
+right_elbow_pitch_joint    = { kp = 30.0, kd = 2.0 }
+
+[joy]
+# Raw input comes from robot joy_driver in both execution modes.
+velocity_scale = [-0.5, -0.3, 1.57]
+velocity_limits = [-0.4, 0.5, -0.3, 0.3, -1.0, 1.0]
+
+[walk]
+# Relative to this application's models/ directory; also accepts an absolute path.
+model_path = "walk/98_01.onnx"
+# Joint order and normalization default_position are 1-to-1 in the Walk model's training order.
+joints = [
+  "left_hip_pitch_joint", "right_hip_pitch_joint", "waist_yaw_joint",
+  "left_hip_roll_joint", "right_hip_roll_joint", "left_shoulder_pitch_joint", "right_shoulder_pitch_joint",
+  "left_hip_yaw_joint", "right_hip_yaw_joint", "left_shoulder_roll_joint", "right_shoulder_roll_joint",
+  "left_knee_pitch_joint", "right_knee_pitch_joint", "left_shoulder_yaw_joint", "right_shoulder_yaw_joint",
+  "left_ankle_pitch_joint", "right_ankle_pitch_joint", "left_elbow_pitch_joint", "right_elbow_pitch_joint",
+  "left_ankle_roll_joint", "right_ankle_roll_joint"
+]
+default_position = [
+  -0.4, -0.4, 0.0,
+   0.0,  0.0, 0.0,  0.0,
+   0.0,  0.0, 0.25, -0.25,
+   0.8,  0.8, 0.0,  0.0,
+  -0.4, -0.4, 1.0,  1.0,
+   0.0,  0.0
+]

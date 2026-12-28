@@ -1,0 +1,81 @@
+# Record on the robot host. Do not play command streams on live hardware.
+type_libraries = ["/opt/vexis-open-bridge-comms-aarch64/lib/libvexis_open_bridge_comms.so"]
+mcap_path = "/userdata/open_bridge/bags"
+mcap_name = "standard"
+mcap_compression = "zstd"
+queue_size = 8192
+queue_max_mb = 32
+split_by = "size"
+split_size_mb = 256
+
+[dds]
+lan_interfaces = ["eth0"]
+
+["open_bridge/internal/imu/data"]
+metadata = { stream = "imu" }
+channel_type = "SHMChannelImu"
+mode = "kSensorHighFreq"
+
+["open_bridge/internal/motor/feedback"]
+metadata = { stream = "motor_feedback" }
+channel_type = "SHMChannelMotorSamples"
+mode = "kSensorHighFreq"
+
+["open_bridge/internal/motor/control"]
+metadata = { stream = "motor_command" }
+channel_type = "SHMChannelMotorControl"
+mode = "kCmdHighFreq"
+
+["open_bridge/motor/target"]
+metadata = { stream = "motor_target" }
+channel_type = "DDSChannelJointState"
+scope = "kLan"
+mode = "kSensorHighFreq"
+
+["open_bridge/joint/feedback"]
+metadata = { stream = "joint_feedback" }
+channel_type = "DDSChannelJointState"
+scope = "kLan"
+mode = "kSensorHighFreq"
+
+["open_bridge/joint/target"]
+metadata = { stream = "joint_target" }
+channel_type = "DDSChannelJointState"
+scope = "kLan"
+mode = "kSensorHighFreq"
+
+["open_bridge/joy"]
+metadata = { stream = "joy" }
+channel_type = "DDSChannelJoy"
+scope = "kLan"
+mode = "kSensorMidFreq"
+
+["open_bridge/audio/mic/pcm"]
+metadata = { stream = "pcm" }
+channel_type = "DDSChannelMicPcm"
+scope = "kLan"
+mode = "kSensorMidFreq"
+
+["open_bridge/audio/mic/raw_pcm"]
+metadata = { stream = "raw_pcm" }
+channel_type = "DDSChannelMicPcm"
+scope = "kLan"
+mode = "kSensorMidFreq"
+
+["open_bridge/audio/mic/raw_info"]
+metadata = { stream = "raw_info" }
+channel_type = "DDSChannelAudioInfo"
+scope = "kLan"
+mode = "kStateGlobal"
+
+["open_bridge/vr/body"]
+metadata = { stream = "vr_body" }
+channel_type = "DDSChannelVrBody"
+scope = "kLan"
+mode = "kSensorHighFreq"
+
+["open_bridge/vr/status"]
+metadata = { stream = "vr_status" }
+channel_type = "DDSChannelVrStatus"
+scope = "kLan"
+mode = "kStateGlobal"

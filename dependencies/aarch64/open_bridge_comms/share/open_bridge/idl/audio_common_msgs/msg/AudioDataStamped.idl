@@ -1,0 +1,11 @@
+#include "audio_common_msgs/msg/AudioData.idl"
+#include "std_msgs/msg/Header.idl"
+
+module audio_common_msgs {
+  module msg {
+    struct AudioDataStamped {
+      std_msgs::msg::Header header;
+      AudioData audio;
+    };
+  };
+};

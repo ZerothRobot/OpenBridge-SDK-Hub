@@ -1,0 +1,34 @@
+@PACKAGE_INIT@
+include(CMakeFindDependencyMacro)
+set(_open_bridge_sdk_prefix "${PACKAGE_PREFIX_DIR}")
+find_dependency(Threads)
+find_dependency(open_bridge_comms 0.11.0 CONFIG)
+if(NOT open_bridge_comms_HAS_VR_TELEOP)
+  set(open_bridge_sdk_FOUND FALSE)
+  set(open_bridge_sdk_NOT_FOUND_MESSAGE "The SDK requires OpenBridge Comms with VR observation and teleop endpoints")
+  return()
+endif()
+if(NOT TARGET open_bridge::onnxruntime)
+  add_library(open_bridge::onnxruntime SHARED IMPORTED)
+  set_target_properties(open_bridge::onnxruntime PROPERTIES
+    IMPORTED_LOCATION "${_open_bridge_sdk_prefix}/lib/libonnxruntime.so.1"
+    INTERFACE_INCLUDE_DIRECTORIES "${_open_bridge_sdk_prefix}/include/open_bridge_onnxruntime")
+endif()
+include("${CMAKE_CURRENT_LIST_DIR}/open_bridgeSdkTargets.cmake")
+if(VEXIS_LIB_PATH AND TARGET open_bridge::sdk)
+  set_property(TARGET open_bridge::sdk APPEND PROPERTY INTERFACE_LINK_DIRECTORIES "${VEXIS_LIB_PATH}")
+endif()
+
+set(open_bridge_sdk_audio_FOUND FALSE)
+if(open_bridge_comms_HAS_AUDIO_VAD AND open_bridge_comms_HAS_AUDIO_RAW_PCM AND open_bridge_comms_HAS_AUDIO_RAW_INFO
+   AND open_bridge_comms_HAS_AUDIO_SPEAK
+   AND EXISTS "${CMAKE_CURRENT_LIST_DIR}/open_bridgeSdkAudioTargets.cmake")
+  include("${CMAKE_CURRENT_LIST_DIR}/open_bridgeSdkAudioTargets.cmake")
+  set(open_bridge_sdk_audio_FOUND TRUE)
+  if(VEXIS_LIB_PATH)
+    set_property(TARGET open_bridge::sdk_audio APPEND PROPERTY INTERFACE_LINK_DIRECTORIES "${VEXIS_LIB_PATH}")
+  endif()
+elseif(open_bridge_sdk_FIND_REQUIRED_audio)
+  set(open_bridge_sdk_FOUND FALSE)
+  set(open_bridge_sdk_NOT_FOUND_MESSAGE "The audio component requires SDK Audio and OpenBridge Comms with VAD, raw microphone and Speak support")
+endif()

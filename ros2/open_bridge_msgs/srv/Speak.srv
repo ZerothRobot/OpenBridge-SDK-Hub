@@ -1,0 +1,7 @@
+float32 speed
+uint8 playback_mode
+string text
+---
+uint32 status
+string message
+unique_identifier_msgs/UUID playback_id

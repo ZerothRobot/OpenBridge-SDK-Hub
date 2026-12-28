@@ -1,0 +1,20 @@
+module open_bridge_msgs {
+  module srv {
+    struct GetMotorLayout_Request {
+      uint8 reserved;
+    };
+    struct GetMotorLayout_Response {
+      boolean success;
+      string message;
+      uint64 boot_id;
+      sequence<string, 24> joint_names;     // Active slots in wire order.
+      sequence<int8, 24> signs;             // +1 or -1 (motor -> joint direction).
+      sequence<double, 24> torque_limits;   // Nm.
+      sequence<double, 24> max_kp;
+      sequence<double, 24> max_kd;
+      sequence<double, 24> lower_positions; // Physical joint soft feedback lower limit (rad).
+      sequence<double, 24> upper_positions; // Physical joint soft feedback upper limit (rad).
+      double velocity_limit;                // Shared safety velocity limit (rad/s).
+    };
+  };
+};

@@ -1,0 +1,43 @@
+module open_bridge_msgs {
+  module msg {
+    struct DataHeader {
+      uint32 version;
+      uint32 reserved;
+      uint64 sequence_id;
+      int64 stamp_ns; // Unix system-clock publication time
+      int64 monotonic_ns; // Sender-local diagnostic time; never compare across hosts
+      uint64 boot_id;
+    };
+    struct ImuDriverState {
+        DataHeader header;
+        uint32 state;
+        uint32 fault;
+        string message;
+        uint64 valid_frames;
+        uint64 invalid_frames;
+        uint64 timeouts;
+    };
+    struct JoyDriverState {
+      DataHeader header;
+      uint32 state; // 0=disconnected, 1=connected, 2=fault
+      uint32 fault; // errno, 0 on success
+      string message;
+    };
+    struct MotorDriverState {
+      DataHeader header;
+      uint32 motor_count;
+      uint32 mode;
+      uint32 power;
+      uint32 local_override;
+      uint64 owner_session;
+      uint64 activation_id;
+      uint32 command_clock; // 0=system publication (standard/development), 1=arrival (remote_development)
+      uint32 online_mask;
+      uint32 feedback_mask;
+      uint32 errors[24];
+      uint32 fault;
+      string message;
+    };
+
+  };
+};

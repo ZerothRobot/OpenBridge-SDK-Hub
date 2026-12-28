@@ -1,0 +1,8 @@
+# This repository contains only the public OpenBridge SDK and its bundled dependencies.
+/build*/
+/install*/
+/releases/
+/log/
+*.deb
+__pycache__/
+*.pyc

@@ -1,0 +1,17 @@
+#include "unique_identifier_msgs/msg/UUID.idl"
+
+module open_bridge_msgs {
+  module srv {
+    struct Speak_Request {
+      float speed;
+      uint8 playback_mode; // 0 NORMAL, 1 MIX, 2 DUCK
+      string text;
+    };
+
+    struct Speak_Response {
+      uint32 status;
+      string message;
+      unique_identifier_msgs::msg::UUID playback_id;
+    };
+  };
+};

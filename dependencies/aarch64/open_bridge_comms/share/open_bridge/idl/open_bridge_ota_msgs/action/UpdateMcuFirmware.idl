@@ -1,0 +1,33 @@
+#include "builtin_interfaces/msg/Time.idl"
+#include "unique_identifier_msgs/msg/UUID.idl"
+#include "open_bridge_ota_msgs/msg/FirmwareActionTypes.idl"
+
+module open_bridge_ota_msgs {
+  module action {
+    struct UpdateMcuFirmware_Goal {
+      string job_id;
+      string path;
+      string sha256;
+      uint8 operation;
+    };
+    struct UpdateMcuFirmware_SendGoal_Request {
+      unique_identifier_msgs::msg::UUID goal_id;
+      UpdateMcuFirmware_Goal goal;
+    };
+    struct UpdateMcuFirmware_SendGoal_Response {
+      boolean accepted;
+      builtin_interfaces::msg::Time stamp;
+    };
+    struct UpdateMcuFirmware_GetResult_Request {
+      unique_identifier_msgs::msg::UUID goal_id;
+    };
+    struct UpdateMcuFirmware_GetResult_Response {
+      int8 status;
+      msg::FirmwareResult result;
+    };
+    struct UpdateMcuFirmware_FeedbackMessage {
+      unique_identifier_msgs::msg::UUID goal_id;
+      msg::FirmwareFeedback feedback;
+    };
+  };
+};

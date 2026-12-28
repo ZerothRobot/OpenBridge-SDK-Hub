@@ -1,0 +1,13 @@
+open_bridge_msgs/DataHeader header
+uint32 motor_count
+uint32 mode
+uint32 power
+uint32 local_override
+uint64 owner_session
+uint64 activation_id
+uint32 command_clock
+uint32 online_mask
+uint32 feedback_mask
+uint32[24] errors
+uint32 fault
+string message

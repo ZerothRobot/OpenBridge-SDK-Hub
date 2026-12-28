@@ -1,0 +1,13 @@
+module open_bridge_ota_msgs {
+  module srv {
+    struct InspectOtaBundle_Request {
+      uint8 reserved;
+    };
+    struct InspectOtaBundle_Response {
+      boolean success;
+      string message;
+      string bundle_id;
+      string preview_json;
+    };
+  };
+};

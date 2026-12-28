@@ -1,0 +1,381 @@
+{
+  "scope": "Direct bundled dependencies and identified nested components; NOT a complete static-link SBOM or compliance certification. See README.md for remaining Zenoh Rust and Eigen provenance work.",
+  "source_snapshots_note": "These are the local sources inspected when collecting license text, not proof that the shipped binaries were built from these exact commits.",
+  "source_snapshots": [
+    {
+      "path": "zenoh-c",
+      "checked_commit": "363554eef1a52b1c59a37fc2c8aa87ec1aa8e52e"
+    },
+    {
+      "path": "zenoh-rust",
+      "checked_commit": "cc839802639e3b7ebea50990f7a819fe8990b0fe"
+    },
+    {
+      "path": "lcm",
+      "checked_commit": "f56db40643185d3214e97cc5f282e3b3c9088296"
+    },
+    {
+      "path": "hiredis",
+      "checked_commit": "0ec54a89f29dae20e64be5f9b4994aac3cd4e106"
+    },
+    {
+      "path": "log4",
+      "checked_commit": "37d4b7ee848d69cdc1e000b9267cb898f31c7086"
+    },
+    {
+      "path": "fast-dds-vexis-2.14.6",
+      "checked_commit": "08d26ba9c9d4a47bf0d7dfb43f7623bfd7f62bda"
+    }
+  ],
+  "licenses": [
+    {
+      "file": "asio/LICENSE_1_0.txt",
+      "source": "fast-dds-vexis-2.14.6/src/asio/asio/LICENSE_1_0.txt",
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+    },
+    {
+      "file": "eigen/COPYING.BSD",
+      "source": "https://gitlab.com/libeigen/eigen/-/raw/3.4.0/COPYING.BSD",
+      "sha256": "51928dce36213c5333ba3172e847d735d4c6e9b7ff2722a326c49067155b82eb"
+    },
+    {
+      "file": "eigen/COPYING.LGPL",
+      "source": "Debian common-licenses/LGPL-2.1",
+      "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+    },
+    {
+      "file": "eigen/COPYING.MINPACK",
+      "source": "https://gitlab.com/libeigen/eigen/-/raw/3.4.0/COPYING.MINPACK",
+      "sha256": "c87b7f8ee88f6195e91743820c00354833583aef091b72e2d4a49c8e28e798a0"
+    },
+    {
+      "file": "eigen/COPYING.MPL2",
+      "source": "https://gitlab.com/libeigen/eigen/-/raw/3.4.0/COPYING.MPL2",
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+    },
+    {
+      "file": "eigen/COPYING.README",
+      "source": "https://gitlab.com/libeigen/eigen/-/raw/3.4.0/COPYING.README",
+      "sha256": "c83230b770f17ef1386ea1fd3681271dd98aa93646bdbfb5bff3a1b7050fff9d"
+    },
+    {
+      "file": "fastcdr/LICENSE",
+      "source": "https://raw.githubusercontent.com/eProsima/Fast-CDR/v2.3.6/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "file": "fastdds/LICENSE",
+      "source": "https://raw.githubusercontent.com/eProsima/Fast-DDS/v3.6.3/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "file": "fastdds/third-party/boost.LICENSE",
+      "source": "https://raw.githubusercontent.com/eProsima/Fast-DDS/v3.6.3/thirdparty/boost/LICENSE.TXT",
+      "sha256": "8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b"
+    },
+    {
+      "file": "fastdds/third-party/filewatch.LICENSE",
+      "source": "https://raw.githubusercontent.com/eProsima/Fast-DDS/v3.6.3/thirdparty/filewatch/LICENSE",
+      "sha256": "abf819cb52a3f37430a30e37e61185af2f2178b3c86a9377ab59fcd38da8d3f8"
+    },
+    {
+      "file": "fastdds/third-party/nlohmann-json-3.11.3.LICENSE",
+      "source": "https://raw.githubusercontent.com/nlohmann/json/v3.11.3/LICENSE.MIT",
+      "sha256": "86b998c792894ccb911a1cb7994f7a9652894e7a094c0b5e45be2f553f45cf14"
+    },
+    {
+      "file": "fastdds/third-party/optionparser.LICENSE",
+      "source": "FastDDS thirdparty/optionparser/optionparser/optionparser.h:1-28",
+      "sha256": "8f25d4def2637545e0f778a6719fd9b61ec9656c6327d89b9fc5d0652c31ff3e"
+    },
+    {
+      "file": "fastdds/third-party/pegtl.LICENSE_1_0.txt",
+      "source": "Asio Boost Software License 1.0; PEGTL header declares same license",
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+    },
+    {
+      "file": "fastddsgen/idl-parser.LICENSE",
+      "source": "https://raw.githubusercontent.com/eProsima/IDL-Parser/v4.3.0/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "file": "fastddsgen/LICENSE",
+      "source": "https://raw.githubusercontent.com/eProsima/Fast-DDS-Gen/v4.3.0/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "file": "fastddsgen/third-party/antlr3-3.5.3.LICENSE",
+      "source": "https://raw.githubusercontent.com/antlr/antlr3/3.5.3/runtime/Java/src/main/java/org/antlr/runtime/Token.java (license header)",
+      "sha256": "73739f93deb28e0f69586f8db79f40972505bd30e8be9812f4c18facecf8e090"
+    },
+    {
+      "file": "fastddsgen/third-party/antlr4-4.13.2.LICENSE",
+      "source": "https://raw.githubusercontent.com/antlr/antlr4/4.13.2/LICENSE.txt",
+      "sha256": "3db1fb3ee79a4b4f9918fc4d0f6133bf18a3cf787f126cd22f8aa9b862281c0c"
+    },
+    {
+      "file": "fastddsgen/third-party/asm-7.3.1.LICENSE",
+      "source": "https://gitlab.ow2.org/asm/asm/-/raw/ASM_7_3_1/LICENSE.txt",
+      "sha256": "293b6af371eee28b0ff16f0334ea19e20a3d5522143faa4b95b346855507879a"
+    },
+    {
+      "file": "fastddsgen/third-party/icu4j-72.1.LICENSE",
+      "source": "Bundled fastddsgen.jar!/LICENSE (ICU/Unicode)",
+      "sha256": "af3e84c401f1a35e8d32d6eb1a33fe587c3981aa5cd206033d9527c1855b57a2"
+    },
+    {
+      "file": "fastddsgen/third-party/nashorn-15.4.ADDITIONAL_LICENSE_INFO",
+      "source": "https://raw.githubusercontent.com/openjdk/nashorn/release-15.4/ADDITIONAL_LICENSE_INFO",
+      "sha256": "69369283a3e40c098832bf4fd4fe38c7b780679a2a58d8f32fa892f639ed8424"
+    },
+    {
+      "file": "fastddsgen/third-party/nashorn-15.4.ASSEMBLY_EXCEPTION",
+      "source": "https://raw.githubusercontent.com/openjdk/nashorn/release-15.4/ASSEMBLY_EXCEPTION",
+      "sha256": "a44eb7b5caf5534c6ef536b21edb40b4d6babf91bf97d9d45596868618b2c6fb"
+    },
+    {
+      "file": "fastddsgen/third-party/nashorn-15.4.double-conversion.md",
+      "source": "https://raw.githubusercontent.com/openjdk/nashorn/release-15.4/src/org.openjdk.nashorn/share/legal/double-conversion.md",
+      "sha256": "7fcefc04d3f440e76f7cf1867c6bc01a9a3a01491c56b49db30f65156880bd43"
+    },
+    {
+      "file": "fastddsgen/third-party/nashorn-15.4.joni.md",
+      "source": "https://raw.githubusercontent.com/openjdk/nashorn/release-15.4/src/org.openjdk.nashorn/share/legal/joni.md",
+      "sha256": "42af97be383c0d60d0104b6385fad7525280eeae3b63a6be34f494f9a5e9b21b"
+    },
+    {
+      "file": "fastddsgen/third-party/nashorn-15.4.LICENSE",
+      "source": "https://raw.githubusercontent.com/openjdk/nashorn/release-15.4/LICENSE",
+      "sha256": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726"
+    },
+    {
+      "file": "fastddsgen/third-party/ST4-4.3.4.LICENSE",
+      "source": "https://raw.githubusercontent.com/antlr/stringtemplate4/ST4-4.3.4/LICENSE.txt",
+      "sha256": "022bdae9c4f408d375f8c3c16b7695c22a2152c56535af180059e3ab92adffb0"
+    },
+    {
+      "file": "fastddsgen/third-party/treelayout-1.0.3.LICENSE",
+      "source": "https://raw.githubusercontent.com/abego/treelayout/v1.0.3/org.abego.treelayout/src/LICENSE.TXT",
+      "sha256": "b6fcaaa79c777ccd16e7493a0451eeaca22d7166782d1b962b49af410ed09e4f"
+    },
+    {
+      "file": "foonathan_memory/LICENSE",
+      "source": "fast-dds-vexis-2.14.6/build-x86/foonathan_memory_vendor/foo_mem-ext-prefix/src/foo_mem-ext/LICENSE",
+      "sha256": "43988333e64e64c6bcf0a25b01c72acadcd41469cfa508c98cfdb5ace69b0650"
+    },
+    {
+      "file": "hiredis/COPYING",
+      "source": "hiredis/COPYING",
+      "sha256": "dca05ce8fc87a8261783b4aed0deef8becc9350b6aa770bc714d0c1833b896eb"
+    },
+    {
+      "file": "lcm/COPYING",
+      "source": "lcm/COPYING",
+      "sha256": "0f8b5892b6c38a565c7e3d0da1a43de5facf30ef58c54c01beba94a45707731a"
+    },
+    {
+      "file": "lcm/glib/COPYING",
+      "source": "https://raw.githubusercontent.com/GNOME/glib/2.72.4/COPYING",
+      "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+    },
+    {
+      "file": "lcm/glib/Debian.copyright",
+      "source": "Debian libglib2.0-0 copyright",
+      "sha256": "607a2dbcf41b82733bc93345da5470995a7f80515774fbabc4689158fae956c2"
+    },
+    {
+      "file": "lcm/glib/LGPL-2.1.txt",
+      "source": "Debian common-licenses/LGPL-2.1",
+      "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+    },
+    {
+      "file": "lcm/glib/LGPL-2.txt",
+      "source": "Debian common-licenses/LGPL-2",
+      "sha256": "b7993225104d90ddd8024fd838faf300bea5e83d91203eab98e29512acebd69c"
+    },
+    {
+      "file": "lcm/pcre/LICENCE",
+      "source": "https://ftp.exim.org/pub/pcre/pcre-8.39.tar.gz!/LICENCE",
+      "sha256": "3441595e1a5f7970adb99286b68962cc20252aa0fb8b5d7d775f97760083d563"
+    },
+    {
+      "file": "log4cplus/LICENSE",
+      "source": "log4/LICENSE",
+      "sha256": "91d7e42ff80e74c4c94e5ad353375fa0358cd0abbf43f5fe957097cdbd4e2c4d"
+    },
+    {
+      "file": "log4cplus/threadpool.COPYING",
+      "source": "log4/threadpool/COPYING",
+      "sha256": "3c9c482a68a9249d61d5c36da3085846411efa845ce1ecedd0cbe9679220b722"
+    },
+    {
+      "file": "mcap/LICENSE",
+      "source": "https://raw.githubusercontent.com/foxglove/mcap/releases/cpp/v2.1.3/LICENSE",
+      "sha256": "da11235665c17d4c1634072dae92b8ba1b38d6fdde2ccf19a6bbede33253f58d"
+    },
+    {
+      "file": "msgpack/COPYING",
+      "source": "https://raw.githubusercontent.com/msgpack/msgpack-c/cpp-7.0.0/COPYING",
+      "sha256": "664550b43996452a5a2c7471bb0ff77185a58c69ccafa60f983dc4c162e1ee22"
+    },
+    {
+      "file": "msgpack/LICENSE_1_0.txt",
+      "source": "https://raw.githubusercontent.com/msgpack/msgpack-c/cpp-7.0.0/LICENSE_1_0.txt",
+      "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+    },
+    {
+      "file": "pybind11/LICENSE",
+      "source": "vexis/extern/pybind11/LICENSE",
+      "sha256": "83965b843b98f670d3a85bd041ed4b372c8ec50d7b4a5995a83ac697ba675dcb"
+    },
+    {
+      "file": "tinyxml2/LICENSE.txt",
+      "source": "https://raw.githubusercontent.com/leethomason/tinyxml2/9.0.0/LICENSE.txt",
+      "sha256": "9332252e9b9e46db8285d4a3f0bf25f139bf1dca6781b956d57f2302efca6432"
+    },
+    {
+      "file": "toml/LICENSE",
+      "source": "https://raw.githubusercontent.com/ToruNiina/toml11/v4.4.0/LICENSE",
+      "sha256": "b547d41695cdfbc1d054b5044578e476a0e9d756849f1e0cb3864cfc83e50a9e"
+    },
+    {
+      "file": "zenoh/LICENSE",
+      "source": "zenoh-c/LICENSE",
+      "sha256": "01a44774f7b1a453595c7c6d7f7308284ba6a1059dc49e14dad6647e1d44a338"
+    },
+    {
+      "file": "zenoh/NOTICE.md",
+      "source": "zenoh-c/NOTICE.md",
+      "sha256": "ce71024d9e85cd28e31b023859531c447c7ef16063a2ea2979d412c6680858ed"
+    },
+    {
+      "file": "zenoh/zenoh-rust.NOTICE.md",
+      "source": "zenoh-rust/NOTICE.md",
+      "sha256": "02e4bf9ebd5cd19d726e8158659b60caf2c0e5077a2d330d41e506f50570f3b1"
+    },
+    {
+      "file": "zstd/COPYING",
+      "source": "https://raw.githubusercontent.com/facebook/zstd/v1.4.8/COPYING",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    {
+      "file": "zstd/LICENSE",
+      "source": "https://raw.githubusercontent.com/facebook/zstd/v1.4.8/LICENSE",
+      "sha256": "2c1a7fa704df8f3a606f6fc010b8b5aaebf403f3aeec339a12048f1ba7331a0b"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "aarch64/fastdds/bin/fastddsgen",
+      "sha256": "dfb65ee0f62f2bcf5aa29492ba924fe0d06cebdce7d3ce7efd32b9aab79c3778"
+    },
+    {
+      "path": "aarch64/fastdds/lib/libvexis_fastcdr.so.2.2.7",
+      "sha256": "1c4437a0451ebabbce1290ff999c76329e893de12362226597a84f0225008ae5"
+    },
+    {
+      "path": "aarch64/fastdds/lib/libvexis_fastrtps.so.2.14.6",
+      "sha256": "5eec60fb413337235da884e7378a334740d18e3856893ae183d83d46099f982d"
+    },
+    {
+      "path": "aarch64/fastdds/share/fastddsgen/java/fastddsgen.jar",
+      "sha256": "ba51a7980d749824182b545505f3446cc02ca3cef96d2269234457c8c6072e31"
+    },
+    {
+      "path": "aarch64/hiredis/lib/libhiredis.so.1.5.0",
+      "sha256": "1f59e004a4454544bcc71f16f8099b940761858e18a35b01bbd9e71708c7f833"
+    },
+    {
+      "path": "aarch64/lcm/bin/lcm-gen",
+      "sha256": "8568172eafb624674c9d54ebc3a8819e49ad6f34aee09343cce7ce7637a22e2d"
+    },
+    {
+      "path": "aarch64/lcm/lib/libglib-2.0.so.0.7200.4",
+      "sha256": "b47638920a0a35fa14b423bb9e0980c2a633afb9eff72b4615c89731d303de65"
+    },
+    {
+      "path": "aarch64/lcm/lib/liblcm.so.1.5.3",
+      "sha256": "91ef669cce27ccba3f7332354645ddbab3095231580ecf698c8e910616afdeac"
+    },
+    {
+      "path": "aarch64/lcm/lib/libpcre.so.3.13.3",
+      "sha256": "9a4b0deca0fb8cd72fc2b60d6d711381449b4657c65f3d31bba046ac158cbde7"
+    },
+    {
+      "path": "aarch64/log4cplus/bin/loggingserver",
+      "sha256": "b754261dfc8a9614ee0ba99bc9abce9487a137821c567b48cff6b02827082096"
+    },
+    {
+      "path": "aarch64/log4cplus/lib/liblog4cplus.so.9",
+      "sha256": "a58641555534e2c250041748b75e4662c50dcba988fd5863477e9e94d5e00eb0"
+    },
+    {
+      "path": "aarch64/tinyxml2/lib/libtinyxml2.so.6.0.0",
+      "sha256": "b0a9760ef0f5affd5f2da8f4f198a339c48d61459ec4b678b790c61011ce00f6"
+    },
+    {
+      "path": "aarch64/zenoh/lib/libzenohc.so",
+      "sha256": "51e3b525627bf2e1d5e8ae25ac644dbe3bb5887b0d9a3c98ecd66fbbbc05acc5"
+    },
+    {
+      "path": "aarch64/zstd/lib/libzstd.so.1.4.8",
+      "sha256": "a1561916ef6f9bfdcf3246b4cb1eab98771a9f689422cae645d89e3cc589035d"
+    },
+    {
+      "path": "x86_64/fastdds/bin/fastddsgen",
+      "sha256": "dfb65ee0f62f2bcf5aa29492ba924fe0d06cebdce7d3ce7efd32b9aab79c3778"
+    },
+    {
+      "path": "x86_64/fastdds/lib/libvexis_fastcdr.so.2.2.7",
+      "sha256": "744a3e70117935be2b7a2efc58c447499c74d897959700a4eace39bf8e3389d4"
+    },
+    {
+      "path": "x86_64/fastdds/lib/libvexis_fastrtps.so.2.14.6",
+      "sha256": "b25cc81e5111a2785bc10f3468f72e7909f3a90224dc39ee0a064d866c6e2519"
+    },
+    {
+      "path": "x86_64/fastdds/share/fastddsgen/java/fastddsgen.jar",
+      "sha256": "ba51a7980d749824182b545505f3446cc02ca3cef96d2269234457c8c6072e31"
+    },
+    {
+      "path": "x86_64/hiredis/lib/libhiredis.so.1.5.0",
+      "sha256": "0f2e646dc981eda3f70935bf2e502e879dcb1104323890784cc74ba3ccbf14e2"
+    },
+    {
+      "path": "x86_64/lcm/bin/lcm-gen",
+      "sha256": "7872d33ab702564fcafbd3b8ff216a94b954885833b6da52958f23fec33f6777"
+    },
+    {
+      "path": "x86_64/lcm/lib/libglib-2.0.so.0.7200.4",
+      "sha256": "86acf2c843bcfaf5e8c24ab959737960c797da53b41658dc8ec6f257c786048c"
+    },
+    {
+      "path": "x86_64/lcm/lib/liblcm.so.1.5.3",
+      "sha256": "b195bfe0cbaf31b5baad3b5cd76bc2a42edae554aa956fb47353d653393d7b41"
+    },
+    {
+      "path": "x86_64/lcm/lib/libpcre.so.3.13.3",
+      "sha256": "baae995e98223eee1afe6c640f21bdbba91b9c170584ce766418b59810d98a93"
+    },
+    {
+      "path": "x86_64/log4cplus/bin/loggingserver",
+      "sha256": "16dbee3c897e86bc61583895d86bab455d05ef3cab7b5dc78b223ff6eab14d19"
+    },
+    {
+      "path": "x86_64/log4cplus/lib/liblog4cplus.so.9",
+      "sha256": "eec9f18e06abdc41ffd64b97fbd476ec669c8a9f3f72919ef1a8cafb8ecb5bf9"
+    },
+    {
+      "path": "x86_64/tinyxml2/lib/libtinyxml2.so.6.0.0",
+      "sha256": "fd447858a691c5eee2432f552ae8a70622cf1090e24b121b925434b34fc2d126"
+    },
+    {
+      "path": "x86_64/zenoh/lib/libzenohc.so",
+      "sha256": "e324fd4abda572695cdd7831e85591f8b7337b4f332d2d8d717fb837366bb5e2"
+    },
+    {
+      "path": "x86_64/zstd/lib/libzstd.so.1.4.8",
+      "sha256": "5df4f4df42d76270bb6981fabc7c1fdccd8ad28a23d84d67f73203fb3f537667"
+    }
+  ]
+}

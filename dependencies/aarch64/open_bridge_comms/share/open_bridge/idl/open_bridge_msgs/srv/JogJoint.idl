@@ -1,0 +1,14 @@
+module open_bridge_msgs {
+  module srv {
+    struct JogJoint_Request {
+      string joint_name;
+      double delta_rad;
+      double duration_sec;
+    };
+    struct JogJoint_Response {
+      boolean success;
+      string message;
+      double target_rad;
+    };
+  };
+};

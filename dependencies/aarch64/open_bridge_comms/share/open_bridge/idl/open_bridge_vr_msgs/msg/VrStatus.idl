@@ -1,0 +1,24 @@
+#include "std_msgs/msg/Header.idl"
+
+module open_bridge_vr_msgs {
+  module msg {
+    struct VrStatus {
+      std_msgs::msg::Header header;
+      uint64 session_id;
+      uint32 state;
+      boolean connected;
+      boolean body_tracking;
+      boolean head_tracking;
+      boolean left_tracking;
+      boolean right_tracking;
+      uint32 axes_valid_mask[2];
+      uint32 buttons_valid_mask[2];
+      boolean rtt_valid;
+      float rtt_ms;
+      float jitter_ms;
+      float body_hz;
+      uint64 body_received;
+      uint64 body_sequence_gaps;
+    };
+  };
+};

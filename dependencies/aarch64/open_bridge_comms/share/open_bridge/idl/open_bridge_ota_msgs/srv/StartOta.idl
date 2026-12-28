@@ -1,0 +1,12 @@
+module open_bridge_ota_msgs {
+  module srv {
+    struct StartOta_Request {
+      string bundle_id;
+    };
+    struct StartOta_Response {
+      boolean success;
+      string message;
+      string job_id;
+    };
+  };
+};

@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+[ "${1:-}" = configure ] || exit 0
+
+defaults='/root/open_bridge/deploy/share/defaults/config'
+config='/root/open_bridge/deploy/config'
+legacy='/root/open_bridge/config'
+mkdir -p "$config"
+for source in "$defaults"/*; do
+    [ -f "$source" ] || continue
+    target="$config/$(basename "$source")"
+    if [ ! -e "$target" ] && [ ! -L "$target" ]; then
+        previous="$legacy/$(basename "$source")"
+        if [ -f "$previous" ]; then
+            cp -n -- "$previous" "$target"
+        else
+            cp -n -- "$source" "$target"
+        fi
+    fi
+done

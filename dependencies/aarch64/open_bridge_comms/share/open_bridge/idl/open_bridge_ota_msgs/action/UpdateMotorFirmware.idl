@@ -1,0 +1,36 @@
+#include "builtin_interfaces/msg/Time.idl"
+#include "unique_identifier_msgs/msg/UUID.idl"
+#include "open_bridge_ota_msgs/msg/FirmwareActionTypes.idl"
+
+module open_bridge_ota_msgs {
+  module action {
+    struct UpdateMotorFirmware_Goal {
+      string job_id;
+      string path;
+      string sha256;
+      uint8 operation;
+      uint32 firmware_date;
+      boolean backup_eeprom;
+      sequence<msg::MotorAddress, 24> targets;
+    };
+    struct UpdateMotorFirmware_SendGoal_Request {
+      unique_identifier_msgs::msg::UUID goal_id;
+      UpdateMotorFirmware_Goal goal;
+    };
+    struct UpdateMotorFirmware_SendGoal_Response {
+      boolean accepted;
+      builtin_interfaces::msg::Time stamp;
+    };
+    struct UpdateMotorFirmware_GetResult_Request {
+      unique_identifier_msgs::msg::UUID goal_id;
+    };
+    struct UpdateMotorFirmware_GetResult_Response {
+      int8 status;
+      msg::FirmwareResult result;
+    };
+    struct UpdateMotorFirmware_FeedbackMessage {
+      unique_identifier_msgs::msg::UUID goal_id;
+      msg::FirmwareFeedback feedback;
+    };
+  };
+};

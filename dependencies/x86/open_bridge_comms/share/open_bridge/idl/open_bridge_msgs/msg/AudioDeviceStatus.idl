@@ -1,0 +1,12 @@
+#include "std_msgs/msg/Header.idl"
+
+module open_bridge_msgs {
+  module msg {
+    struct AudioDeviceStatus {
+      std_msgs::msg::Header header;
+      uint8 state; // 0 DISABLED, 1 STARTING, 2 READY, 3 ACTIVE, 4 FAULT
+      boolean online;
+      string message;
+    };
+  };
+};
